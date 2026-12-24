@@ -1,0 +1,71 @@
+/* Pago Chico: las casas. Pared crema, zócalo verde y frontón blanco, como en las fotos; celeste, amarillo y verde trébol del logo. */
+@font-face { font-family: Bitter; src: url(/muestra-cabanas/pago-chico/tipografias/bitter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Rosario; src: url(/muestra-cabanas/pago-chico/tipografias/rosario-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { --pared: #fbf1c7; --zocalo: #a9c07a; --trebol: #1d5c37; --mar: #0b5a86; --mar-claro: #d8edf7; --sol: #ffd84a; --papel: #ffffff; --suave: #eef6fa; --linea: #bfd2dc; --tinta: #1b2a30; --tinta-suave: #465a63; --marca: #0b5a86; --entre: #cfe6f2; --accion: #0b5a86; --accion-fuerte: #08456a; --accion-texto: #ffffff; --foco: #b84300; --radio: 10px;
+  --fronton: polygon(0 15%, 9% 15%, 16% 13.5%, 22% 11%, 45% 1%, 50% 0, 55% 1%, 78% 11%, 84% 13.5%, 91% 15%, 100% 15%, 100% 100%, 0 100%); }
+body { font-family: Rosario, "Segoe UI", Arial, sans-serif; font-size: 1.03rem; }
+h1, h2, .paso-titulo { font-family: Bitter, Georgia, serif; font-weight: 700; line-height: 1.16; letter-spacing: -0.012em; color: var(--trebol); text-wrap: balance; }
+h1 { font-size: clamp(1.95rem, 4.2vw, 3rem); } h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+
+.cabecera { background: #fff; position: relative; z-index: 5; }
+.cabecera-arriba { display: flex; align-items: center; gap: 0.6rem 2rem; padding: 0.7rem 0; } .logo { flex: none; } .logo img { width: 234px; }
+.cabecera-reservar { flex: none; white-space: nowrap; } .cabecera-ayuda { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.6rem; }
+.telefono { font-weight: 700; text-decoration: none; padding: 0.6rem 0; } .cabecera-ayuda button { background: none; border: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; min-height: 2.7rem; padding: 0 0.2rem; }
+.cabecera nav { background: var(--trebol); color: #fff; } .cabecera nav ul { display: flex; flex-wrap: wrap; }
+.cabecera nav a { display: flex; align-items: center; min-height: 3rem; padding: 0 1.15rem; text-decoration: none; font-weight: 700; } .cabecera nav li:first-child a { margin-left: -1.15rem; }
+.cabecera nav a:hover { background: #164a2b; } .cabecera nav [aria-current] { background: var(--sol); color: var(--tinta); }
+.cabecera nav :focus-visible, .pie :focus-visible, .playa :focus-visible { outline-color: var(--sol); outline-offset: -4px; }
+
+/* La casa, parada frente al mar */
+.portada { position: relative; background: #7fb4d6; }
+.portada-video { position: absolute; inset: 0; } .portada-video video { width: 100%; height: 100%; object-fit: cover; }
+.portada .ancho { position: relative; min-height: min(80vh, 42rem); display: flex; align-items: flex-end; pointer-events: none; }
+.casa { width: min(100%, 31rem); margin-top: 2.5rem; pointer-events: auto; position: relative; }
+.casa::before { content: ""; display: block; aspect-ratio: 600 / 170; background: url(/muestra-cabanas/pago-chico/fronton.svg) bottom / 100% 100% no-repeat; margin-bottom: -1px; }
+.casa-frente { background: linear-gradient(to top, #8ba65a 0 1.5rem, #fff 1.5rem calc(1.5rem + 6px), var(--pared) 0); padding: 0.2rem 2rem 3.6rem; display: grid; gap: 0.9rem; }
+.casa h1 { font-size: 2.4rem; } .casa p { font-size: 1.15rem; line-height: 1.5; } .casa .boton { width: 100%; min-height: 3.4rem; font-size: 1.1rem; }
+.pausa { position: absolute; z-index: 3; right: 1.1rem; top: 1rem; min-height: 2.7rem; padding: 0.3rem 1rem; background: #fff; color: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--radio); cursor: pointer; font-weight: 700; }
+
+.zona-reserva { background: var(--mar-claro); padding: 3.5rem 0; }
+.reserva-web { padding: clamp(1.1rem, 3vw, 2.2rem); }
+.bajada { font-size: 1.15rem; max-width: 40em; margin-top: 0.6rem; }
+.alojamientos { padding: 4.5rem 0; }
+.casas { display: grid; gap: 2.4rem 1.8rem; margin-top: 2rem; } .casas a:not(.boton) { display: block; text-decoration: none; } .casas img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; clip-path: var(--fronton); border-bottom: 0.9rem solid var(--zocalo); }
+.casas strong { display: block; margin-top: 0.7rem; font-size: 1.25rem; line-height: 1.3; color: var(--marca); text-decoration: underline; text-underline-offset: 0.18em; } .casas span { display: block; }
+.casas-ayuda { display: grid; align-content: end; } .casas-ayuda div { background: var(--pared); border-bottom: 0.9rem solid var(--zocalo); padding: 1.6rem 1.4rem; display: grid; gap: 0.8rem; } .casas-ayuda strong { text-decoration: none; color: var(--trebol); margin: 0; }
+
+.por-dentro { padding: 0 0 4.5rem; } .ambientes { display: grid; gap: 1.8rem; margin-top: 1.6rem; } .ambientes img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); } .ambientes p { margin-top: 0.6rem; font-size: 1.1rem; } .ambientes a { font-weight: 700; color: var(--marca); display: inline-block; padding: 0.3rem 0; }
+.desayuno { background: var(--pared); border-bottom: 0.9rem solid var(--zocalo); padding: 4rem 0; } .desayuno-dos { display: grid; gap: 1.8rem; align-items: center; } .desayuno img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); } .desayuno-dos > div { display: grid; gap: 1rem; } .desayuno p { font-size: 1.2rem; }
+.playa { background: var(--mar); color: #fff; padding: 4.5rem 0; } .playa h2 { color: #fff; } .playa-dos { display: grid; gap: 2.4rem; margin-top: 1.8rem; } .recorrido { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radio); } .epigrafe { margin-top: 0.6rem; }
+.distancias { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; } .distancias caption { text-align: left; font-weight: 700; font-size: 1.2rem; padding-bottom: 0.5rem; } .distancias th, .distancias td { text-align: left; padding: 0.7rem 0.6rem 0.7rem 0; border-top: 1px solid currentColor; font-weight: 400; vertical-align: top; } .distancias td { font-weight: 700; }
+.parque { display: grid; gap: 2.4rem; padding: 5rem 0; align-items: center; } .parque-texto { display: grid; gap: 1rem; justify-items: start; } .parque-fotos { display: grid; gap: 1rem; } .parque-fotos { grid-template-columns: 1fr 1fr; } .parque-fotos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); } .parque-fotos img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+
+.cierre { background: linear-gradient(to top, #8ba65a 0 1.5rem, #fff 1.5rem calc(1.5rem + 6px), var(--pared) 0); padding: 3.4rem 0 5rem; } .cierre .ancho { display: grid; gap: 1.5rem; align-items: center; } .cierre p:not(.botones) { font-size: 1.15rem; margin-top: 0.4rem; max-width: 36em; }
+.pie { background: var(--trebol); color: #fff; padding: 3rem 0; } .pie .ancho { display: grid; gap: 2rem; } .pie h2 { color: #fff; font-size: 1.25rem; margin-bottom: 0.4rem; } .pie a { display: inline-block; padding: 0.4rem 0; margin-right: 1rem; overflow-wrap: anywhere; }
+.barra-celular { display: none; }
+
+.encabezado { background: var(--mar-claro); padding: 3rem 0; } .encabezado p { font-size: 1.2rem; margin-top: 0.6rem; max-width: 38em; }
+.comparar { margin-top: 2.4rem; display: grid; gap: 0.8rem; } .indice { margin-top: 1.6rem; } .indice ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; } .indice a { display: inline-block; padding: 0.55rem 0; color: var(--marca); font-weight: 700; }
+.unidad { display: grid; gap: 1.6rem; padding: 3rem 0; scroll-margin-top: 1rem; } .unidad + .unidad { border-top: 2px solid var(--linea); }
+.unidad-texto { display: grid; gap: 0.7rem; align-content: start; } .unidad-texto ul { list-style: disc; padding-left: 1.3rem; } .unidad-texto li { margin: 0.25rem 0; } .destacado { font-weight: 700; } .unidad .botones { margin-top: 0.6rem; }
+.fotos-unidad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-content: start; } .fotos-unidad a, .galeria a { display: block; } .fotos-unidad img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; } .fotos-unidad li:first-child { grid-column: 1 / -1; } .fotos-unidad li:first-child img { aspect-ratio: 3 / 2; border-radius: 0; clip-path: var(--fronton); border-bottom: 0.9rem solid var(--zocalo); }
+.grupos { display: grid; gap: 3rem 2rem; padding: 3.5rem 0; } .grupo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; clip-path: var(--fronton); border-bottom: 0.9rem solid var(--zocalo); } .grupo h2 { font-size: 1.6rem; margin: 1rem 0 0.4rem; } .grupo dl div { padding: 0.75rem 0; border-top: 1px solid var(--linea); } .grupo dt { font-weight: 700; font-size: 1.1rem; }
+.notas { display: grid; gap: 2.4rem; padding: 1rem 0 4.5rem; align-items: start; } .notas > div { display: grid; gap: 0.8rem; justify-items: start; } .notas h2 { font-size: 1.6rem; } .notas img { border-radius: var(--radio); }
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin: 1.2rem 0 3.5rem; } .galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; } .paredes { padding-top: 2.2rem; } .paredes h2 { scroll-margin-top: 1rem; } .grupo-fotos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.6rem; scroll-margin-top: 1rem; } .grupo-fotos a { font-weight: 700; color: var(--marca); padding: 0.6rem 0; }
+.dos { display: grid; gap: 2.4rem; padding: 3rem 0 4.5rem; align-items: start; } .dos > div:first-child { display: grid; gap: 1rem; justify-items: start; } .direccion { font-size: 1.25rem; font-weight: 700; } .dos .distancias { margin-top: 1.4rem; } .pila { display: grid; gap: 1.2rem; } .pila img { width: 100%; border-radius: var(--radio); }
+.vias li { padding: 0.9rem 0; border-top: 1px solid var(--linea); } .vias span { display: block; color: var(--tinta-suave); } .vias a { display: inline-block; padding: 0.2rem 1rem 0.2rem 0; font-size: 1.3rem; font-weight: 700; color: var(--marca); overflow-wrap: anywhere; } .pila p a { font-weight: 700; color: var(--marca); }
+.pagina-reserva { padding: 2.2rem 0 4rem; } .reserva .reserva-web, .pagina-reserva .reserva-web { border: 2px solid var(--linea); }
+
+@media (min-width: 700px) { .casas, .grupos, .ambientes { grid-template-columns: 1fr 1fr; } .galeria { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) {
+  .casas, .grupos { grid-template-columns: repeat(3, 1fr); } .desayuno-dos { grid-template-columns: 1.7fr 1fr; gap: 3rem; } .unidad-texto { position: sticky; top: 1.2rem; align-self: start; } .playa-dos { grid-template-columns: 1.7fr 1fr; gap: 3rem; } .parque { grid-template-columns: 1fr 1.25fr; gap: 4rem; }
+  .cierre .ancho { grid-template-columns: 1.4fr auto; } .pie .ancho { grid-template-columns: 1.3fr 1.2fr 1fr; } .unidad { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; } .notas { grid-template-columns: 1fr 1fr 1fr; } .dos { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+@media (max-width: 760px) {
+  body { padding-bottom: 3.6rem; }
+  .cabecera-arriba { padding: 0.4rem 0; gap: 0.6rem; } .logo { flex: 0 1 auto; } .logo img { width: 8.6rem; } .cabecera-ayuda button { font-size: 0.95rem; white-space: nowrap; } .telefono, .cabecera-reservar { display: none; } .cabecera nav ul { width: 100%; padding: 0 0.5rem; } .cabecera nav a, .cabecera nav li:first-child a { min-height: 2.6rem; padding: 0 0.75rem; margin: 0; }
+  .barra-celular { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; background: #fff; box-shadow: 0 -2px 0 var(--linea); } .barra-celular a { display: grid; place-items: center; min-height: 3.6rem; font-weight: 700; text-decoration: none; font-size: 1rem; } .barra-celular a:first-child { background: var(--mar); color: #fff; } .barra-celular a:nth-child(2) { background: #0b6b4f; color: #fff; }
+  .portada-video { position: relative; height: 13.5rem; } .portada { background: var(--pared); } .portada .ancho { width: 100%; min-height: 0; } .casa { width: 100%; margin-top: -6rem; } .casa h1 { font-size: 1.95rem; } .casa-frente { padding-inline: 1.1rem; } .pausa { font-size: 0.95rem; top: 0.7rem; right: 0.7rem; }
+  .zona-reserva { padding: 0; background: #fff; } .zona-reserva > .ancho { width: 100%; } .botones .boton { flex: 1 1 100%; } .alojamientos { padding-top: 2.5rem; }
+}
+@media (max-width: 349px) { .cabecera-ayuda button { white-space: normal; } }

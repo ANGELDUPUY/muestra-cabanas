@@ -1,0 +1,6 @@
+/* Solo para la copia de muestra */
+.cartel-muestra { margin: 0; max-width: none; padding: 0.6rem 1.2rem; background: #fff0c2; color: #3d2d00; text-align: center; font-size: 1rem; line-height: 1.45; }
+.cartel-muestra a { color: inherit; font-weight: 700; display: inline-block; padding: 0.35rem 0; }
+.mail-muestra { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 2px solid #c9d6d6; width: 100%; }
+.mail-muestra p { margin: 0.4rem 0 1rem; overflow-wrap: anywhere; }
+.mail-muestra iframe { display: block; width: 100%; height: 900px; border: 1px solid #c9d6d6; border-radius: 8px; background: #eef3f3; }
