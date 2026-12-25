@@ -87,24 +87,35 @@
     for (var i = 0; i < cantidad; i++) meses.appendChild(tablaMes(moverMes(mes, i)));
     caja.appendChild(meses);
     var habil = caja.querySelector('[data-dia="' + (enfocado || estado[fase] || estado.desde) + '"]:not(:disabled)') || caja.querySelector('.dia:not(:disabled)');
-    if (habil) { habil.tabIndex = 0; if (conFoco) habil.focus(); }
+    if (habil) { habil.tabIndex = 0; if (conFoco) habil.focus({ preventScroll: conFoco === "abrir" }); }
     if (navegaba) { var n = caja.querySelector('[data-mes="' + navegaba + '"]:not(:disabled)') || caja.querySelector('[data-mes]:not(:disabled)'); if (n) n.focus(); }
   }
   function pintarEleccion() {
     ['desde', 'hasta'].forEach(function (k) {
-      $('[data-ver="' + k + '"]').textContent = estado[k] ? largo(estado[k]) : T('Elegí el día', 'Elija el día');
+      $('[data-ver="' + k + '"]').textContent = estado[k] ? (completa ? largo(estado[k]) : largo(estado[k], true).split(' ').slice(1).join(' ')) : T('Elegí el día', 'Elija el día');
       var b = $('[data-fase="' + k + '"]'); b.classList.toggle('activa', fase === k && !(estado.desde && estado.hasta)); b.classList.toggle('lista', Boolean(estado[k]));
     });
-    guia.textContent = estado.desde && estado.hasta ? plural(noches(estado.desde, estado.hasta), 'noche', 'noches') + ' en Mar Azul.'
+    guia.textContent = !completa && fase === 'desde' ? T('Elegí la fecha de llegada.', 'Elija la fecha de llegada.') : estado.desde && estado.hasta && completa ? plural(noches(estado.desde, estado.hasta), 'noche', 'noches') + ' en Mar Azul.'
       : estado.desde ? T('Ahora tocá el día que te vas.', 'Ahora toque el día que se va.') : T('Tocá en el calendario el día que llegás.', 'Toque en el calendario el día que llega.');
   }
   function elegirDia(f) {
     mostrarError(errorFechas, '');
     if (fase === 'hasta' && estado.desde && f > estado.desde) {
-      if (noches(estado.desde, f) > D.maxNoches) return mostrarError(errorFechas, 'Para estadías de más de ' + D.maxNoches + ' noches, ' + T('escribinos', 'escríbanos') + ' por WhatsApp.');
+      if (noches(estado.desde, f) > D.maxNoches) {
+        mostrarError(errorFechas, 'Para estadías de más de ' + D.maxNoches + ' noches, ' + T('escribinos', 'escríbanos') + ' por WhatsApp.');
+        errorFechas.scrollIntoView({block: 'nearest'});
+        return;
+      }
       estado.hasta = f; fase = 'desde';
     } else { estado.desde = f; estado.hasta = ''; fase = 'hasta'; }
     enfocado = f; dibujar(true); pintarEleccion();
+    if (!completa) {
+      if (estado.hasta) {
+        cerrarPanel(true);
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'center' });
+      }
+      else desplegar('dias', $('[data-fase="hasta"]'));
+    }
   }
   caja.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -121,12 +132,53 @@
     if (f.slice(0, 7) < mes) mes = f.slice(0, 7); else if (f.slice(0, 7) > moverMes(mes, visibles - 1)) mes = moverMes(f.slice(0, 7), 1 - visibles);
     dibujar(true);
   });
+  // Barra de disponibilidad de la portada. Mantiene la elección al cambiar de panel.
+  var disparador;
+  function desplegar(id, origen) {
+    if (completa) return;
+    disparador = origen;
+    ['dias', 'personas'].forEach(function (nombre) { $('#' + nombre).hidden = nombre !== id; });
+    form.querySelectorAll('.selector').forEach(function (b) { b.setAttribute('aria-expanded', String(b === origen)); });
+    if (id) {
+      var panel = $('#' + id);
+      var objetivo = form.offsetHeight > window.innerHeight - 86 ? panel : form;
+      if (objetivo.getBoundingClientRect().top < 0 || objetivo.getBoundingClientRect().bottom > window.innerHeight - 78) {
+        objetivo.scrollIntoView({ block: 'start' });
+      }
+    }
+  }
+  function cerrarPanel(enfocar) {
+    var previo = disparador;
+    desplegar('');
+    if (enfocar && previo) previo.focus();
+  }
+  if (!completa) {
+    var huespedes = $('[data-personas]');
+    huespedes.addEventListener('click', function () {
+      if (disparador === huespedes) return cerrarPanel(true);
+      desplegar('personas', huespedes);
+      $('#personas button:not(:disabled)').focus({ preventScroll: true });
+    });
+    form.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', function () { cerrarPanel(true); }); });
+    document.addEventListener('click', function (e) { if (disparador && !e.composedPath().includes(form)) cerrarPanel(false); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarPanel(true); });
+  }
   Array.prototype.forEach.call(form.querySelectorAll('[data-fase]'), function (b) {
     b.addEventListener('click', function () {
-      if (b.dataset.fase === 'desde' || !estado.desde) { fase = 'desde'; estado.desde = ''; estado.hasta = ''; } else { fase = 'hasta'; estado.hasta = ''; mes = estado.desde.slice(0, 7); }
-      enfocado = ''; dibujar(true); pintarEleccion();
+      if (!completa && disparador === b) return cerrarPanel(true);
+      fase = b.dataset.fase === 'hasta' && estado.desde ? 'hasta' : 'desde';
+      if (estado[fase] || estado.desde) mes = (estado[fase] || estado.desde).slice(0, 7);
+      if (completa) {
+        estado.hasta = '';
+        if (fase === 'desde') estado.desde = '';
+      }
+      enfocado = ''; mostrarError(errorFechas, '');
+      pintarEleccion();
+      desplegar('dias', $('[data-fase="' + fase + '"]'));
+      dibujar(completa ? true : 'abrir');
     });
   });
+
   if (ancho.addEventListener) ancho.addEventListener('change', function () { dibujar(false); }); else ancho.addListener(function () { dibujar(false); });
 
   form.addEventListener('click', function (e) {
@@ -137,6 +189,7 @@
   function fijarPersonas(k, n) {
     var salida = $('#' + k), min = +salida.dataset.minimo;
     estado[k] = Math.max(min, Math.min(12, n)); salida.textContent = estado[k];
+    if (!completa) $('[data-total]').textContent = personas();
     $('[data-restar="' + k + '"]').disabled = estado[k] <= min; $('[data-sumar="' + k + '"]').disabled = estado[k] >= 12;
   }
   function parametros() { return 'desde=' + estado.desde + '&hasta=' + estado.hasta + '&adultos=' + estado.adultos + '&menores=' + estado.menores; }
@@ -181,9 +234,10 @@
     if (visible !== '1') return;
     if (!estado.desde || !estado.hasta) {
       mostrarError(errorFechas, estado.desde ? 'Falta elegir el día de salida.' : 'Falta elegir el día de llegada.');
-      return dibujar(true);
+      desplegar('dias', $('[data-fase="' + fase + '"]'));
+      return dibujar(completa ? true : 'abrir');
     }
-    if (completa) irA(2); else window.location.href = '/muestra-cabanas/iwoka/reservar?' + parametros();
+    if (completa) irA(2); else window.location.href = form.action + '?' + parametros();
   });
 
   /* ---------- Paso 2: precios ---------- */

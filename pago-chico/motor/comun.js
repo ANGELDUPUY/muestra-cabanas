@@ -16,24 +16,44 @@
     try { localStorage.setItem('letra', grande ? 'grande' : 'normal'); } catch (e) { /* no se puede guardar */ }
   });
 
-  var video = document.getElementById('video-portada'), pausa = document.getElementById('pausar-video');
-  if (video && pausa) {
-    var conexion = navigator.connection || {};
-    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conexion.saveData === true;
-    var rotulo = function () { pausa.textContent = video.paused ? 'Ver video' : 'Pausar video'; };
-    var cargar = function () { if (!video.src) video.src = window.matchMedia('(max-width: 760px)').matches ? video.dataset.angosto : video.dataset.ancho; };
-    var reproducir = function () { cargar(); var p = video.play(); if (p && p.catch) p.catch(rotulo); };
-    var pausadoPorUsuario = false;
-    pausa.hidden = false;
-    video.addEventListener('play', rotulo); video.addEventListener('pause', rotulo);
-    pausa.addEventListener('click', function () { if (video.paused) { pausadoPorUsuario = false; reproducir(); } else { pausadoPorUsuario = true; video.pause(); } });
-    rotulo();
-    if (!quieto) reproducir();
-    // Fuera de la vista no gasta batería ni datos.
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) video.pause(); else if (!quieto && !pausadoPorUsuario && video.src) reproducir();
-    }).observe(video);
+  // Portada. Las fotos avanzan solo a pedido.
+  var escenas = document.querySelector('.escenas');
+  if (escenas) {
+    var fotos = escenas.querySelectorAll('.escena'), indice = 0;
+    var controles = escenas.querySelector('.controles'), flechas = controles.querySelectorAll('button');
+    function avanzar(paso) {
+      fotos[indice].hidden = true;
+      indice = (indice + paso + fotos.length) % fotos.length;
+      fotos[indice].hidden = false;
+      controles.querySelector('.posicion').textContent = String(indice + 1).padStart(2, '0') + ' / ' + String(fotos.length).padStart(2, '0');
+    }
+    controles.hidden = false;
+    flechas[0].addEventListener('click', function () { avanzar(-1); });
+    flechas[1].addEventListener('click', function () { avanzar(1); });
+    escenas.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') avanzar(e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    var inicio;
+    escenas.addEventListener('touchstart', function (e) { inicio = e.touches.length === 1 && e.touches[0]; }, { passive: true });
+    escenas.addEventListener('touchend', function (e) {
+      if (!inicio || e.touches.length || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
+      var dx = e.changedTouches[0].clientX - inicio.clientX, dy = e.changedTouches[0].clientY - inicio.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) avanzar(dx > 0 ? -1 : 1);
+    });
   }
+  var dialogo = document.querySelector('.aereo');
+  if (dialogo && dialogo.showModal) {
+    var video = dialogo.querySelector('video');
+    document.querySelector('.ver-video').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector('.recorrido').pause();
+      dialogo.showModal();
+      video.play().catch(function () { video.controls = true; });
+    });
+    dialogo.addEventListener('close', function () { video.pause(); });
+    dialogo.addEventListener('click', function (e) { if (e.target === dialogo || e.target.closest('button')) dialogo.close(); });
+  }
+
 
   /* Fotos en grande. window.verFotos también la usa la reserva. */
   if (window.HTMLDialogElement) {

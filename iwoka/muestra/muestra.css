@@ -1,6 +1,37 @@
-/* Solo para la copia de muestra */
-.cartel-muestra { margin: 0; max-width: none; padding: 0.6rem 1.2rem; background: #fff0c2; color: #3d2d00; text-align: center; font-size: 1rem; line-height: 1.45; }
-.cartel-muestra a { color: inherit; font-weight: 700; display: inline-block; padding: 0.35rem 0; }
+/* La advertencia queda dentro de la franja de utilidades, también en celular. */
+.cartel-muestra { margin-right: auto; display: flex; align-items: center; gap: 1rem; }
+.cartel-muestra a { font-weight: 650; }
+.cartel-muestra > span { border-left: 1px solid currentColor; padding-left: 1rem; opacity: .92; }
+@media (max-width: 1420px) {
+  .letra-grande .utilidades .ancho > a[href*="wa.me"] { display: none; }
+}
+@media (max-width: 1170px) {
+  .letra-grande .utilidades .ancho > a[href^="tel"] { display: none; }
+}
+@media (max-width: 890px) {
+  .letra-grande .utilidades .ancho { column-gap: 0; }
+  .letra-grande .cartel-muestra { display: contents; }
+  .letra-grande .cartel-muestra a { margin-right: auto; }
+  .letra-grande .cartel-muestra > span { order: 1; width: 100%; text-align: center; border: none; padding: 0 0 .35rem; }
+}
+@media (max-width: 1150px) {
+  .utilidades .ancho > a[href*="wa.me"] { display: none; }
+}
+@media (max-width: 980px) {
+  .utilidades .ancho > a[href^="tel"] { display: none; }
+}
+@media (max-width: 760px) {
+  .cartel-muestra { gap: .65rem; }
+  .cartel-muestra > span { padding-left: .65rem; }
+  .utilidades .ancho { gap: 0; }
+}
+@media (max-width: 680px) {
+  .utilidades .ancho { justify-content: center; line-height: 1.3; font-size: .74rem; }
+  .cartel-muestra { display: contents; }
+  .cartel-muestra > span { order: 1; width: 100%; text-align: center; border: 0; padding: 0 0 .36rem; font-size: .71rem; }
+  .cartel-muestra a { margin-right: auto; }
+}
+
 .mail-muestra { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 2px solid #c9d6d6; width: 100%; }
 .mail-muestra p { margin: 0.4rem 0 1rem; overflow-wrap: anywhere; }
 .mail-muestra iframe { display: block; width: 100%; height: 900px; border: 1px solid #c9d6d6; border-radius: 8px; background: #eef3f3; }
